@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Alisher | Личный сайт</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Alisher — стоматолог, создатель Alisher AI, марафонец, исследователь биохакинга и трансформации личности." />
+
+  <style>
+    /* ====== RESET ====== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      background: radial-gradient(circle at top, #141722 0, #05060a 50%, #040308 100%);
+      color: #f4f4f5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* ====== LAYOUT ====== */
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      background: linear-gradient(to right, rgba(5,6,10,0.95), rgba(10,10,18,0.8));
+      border-bottom: 1px solid rgba(148,163,184,0.2);
+    }
+
+    .nav {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #9ca3af;
+    }
+
+    .nav-logo-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #f97316, #e11d48);
+      box-shadow: 0 0 16px rgba(248, 113, 113, 0.8);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.75rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      color: #e5e7eb;
+      opacity: 0.85;
+      transition: all 0.18s ease-out;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      border-color: rgba(148,163,184,0.4);
+      background: rgba(15,23,42,0.7);
+      opacity: 1;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    .section {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 3.5rem 1.25rem;
+    }
+
+    @media (min-width: 768px) {
+      .section {
+        padding: 4.5rem 1.5rem;
+      }
+    }
+
+    /* ====== HERO ====== */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr);
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    @media (min-width: 900px) {
+      .hero {
+        grid-template-columns: minmax(0, 1.7fr) minmax(0, 1.1fr);
+      }
+    }
+
+    .hero-label {
+      font-size: 0.85rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #9ca3af;
+      margin-bottom: 0.75rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .hero-label span.badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 10px rgba(34,197,94,0.9);
+    }
+
+    .hero-title {
+      font-size: clamp(2.4rem, 4vw, 3.2rem);
+      line-height: 1.1;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-gradient {
+      background: linear-gradient(120deg, #f97316, #fb7185, #22d3ee);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 1.02rem;
+      color: #d1d5db;
+      max-width: 36rem;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .tag {
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.4);
+      padding: 0.3rem 0.85rem;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #e5e7eb;
+      background: linear-gradient(135deg, rgba(15,23,42,0.9), rgba(15,23,42,0.7));
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      border-radius: 999px;
+      padding: 0.65rem 1.4rem;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.18s ease-out;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .btn-primary {
+      background: radial-gradient(circle at 0 0, #f97316, #e11d48);
+      border-color: rgba(248, 113, 113, 0.8);
+      box-shadow: 0 18px 50px rgba(248, 113, 113, 0.35);
+      color: #0b0b10;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px) scale(1.01);
+      box-shadow: 0 22px 60px rgba(248, 113, 113, 0.5);
+    }
+
+    .btn-ghost {
+      border-color: rgba(148,163,184,0.6);
+      background: rgba(15,23,42,0.85);
+      color: #e5e7eb;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(15,23,42,1);
+      border-color: rgba(148,163,184,1);
+    }
+
+    /* Hero avatar block */
+    .hero-right {
+      justify-self: center;
+      width: 100%;
+      max-width: 320px;
+    }
+
+    .avatar-card {
+      position: relative;
+      padding: 1.2rem;
+      border-radius: 1.7rem;
+      background: radial-gradient(circle at top left, rgba(248,113,113,0.16), rgba(15,23,42,0.98));
+      border: 1px solid rgba(148,163,184,0.3);
+      box-shadow:
+        0 22px 50px rgba(15,23,42,0.85),
+        0 0 80px rgba(59,130,246,0.25);
+      overflow: hidden;
+    }
+
+    .avatar-circle {
+      width: 130px;
+      height: 130px;
+      border-radius: 999px;
+      margin: 0 auto 0.75rem;
+      background: radial-gradient(circle at 20% 20%, #f97316, #e11d48 40%, #0f172a 75%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.1rem;
+      color: #0b0b10;
+      box-shadow:
+        0 0 40px rgba(248,113,113, 0.65),
+        0 0 90px rgba(59,130,246, 0.7);
+      border: 2px solid rgba(15,23,42,0.85);
+    }
+
+    .avatar-name {
+      text-align: center;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .avatar-role {
+      text-align: center;
+      font-size: 0.88rem;
+      color: #cbd5f5;
+      margin-bottom: 0.8rem;
+    }
+
+    .avatar-pill {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #9ca3af;
+      text-align: center;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.5);
+      margin: 0 auto 0.6rem;
+      display: inline-block;
+      background: rgba(15,23,42,0.75);
+    }
+
+    .avatar-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+      font-size: 0.8rem;
+    }
+
+    .metric {
+      text-align: center;
+      padding: 0.4rem 0.3rem;
+      border-radius: 0.75rem;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(148,163,184,0.4);
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 0.9rem;
+    }
+
+    .metric span {
+      color: #9ca3af;
+      font-size: 0.72rem;
+    }
+
+    /* ====== SECTION TITLES ====== */
+    .section-header {
+      margin-bottom: 2rem;
+    }
+
+    .section-kicker {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: #9ca3af;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.96rem;
+      color: #d1d5db;
+      max-width: 32rem;
+    }
+
+    /* ====== ABOUT GRID ====== */
+    .about-grid {
+      display: grid;
+      gap: 1.7rem;
+      margin-top: 0.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .about-grid {
+        grid-template-columns: 2fr 1.4fr;
+      }
+    }
+
+    .about-text {
+      font-size: 0.98rem;
+      color: #e5e7eb;
+      line-height: 1.7;
+    }
+
+    .about-text p + p {
+      margin-top: 0.9rem;
+    }
+
+    .about-aspects {
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .aspect {
+      border-radius: 1rem;
+      padding: 0.75rem 0.9rem;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(148,163,184,0.45);
+      font-size: 0.88rem;
+    }
+
+    .aspect-title {
+      font-size: 0.86rem;
+      margin-bottom: 0.25rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #cbd5f5;
+    }
+
+    .aspect p {
+      color: #d1d5db;
+      line-height: 1.5;
+    }
+
+    /* ====== PILL GRID (DOMAINS) ====== */
+    .pill-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-top: 1.2rem;
+    }
+
+    .pill-card {
+      border-radius: 1.1rem;
+      padding: 0.95rem 1.1rem;
+      background: radial-gradient(circle at top left, rgba(248,113,113,0.18), rgba(15,23,42,0.96));
+      border: 1px solid rgba(148,163,184,0.45);
+      font-size: 0.9rem;
+    }
+
+    .pill-card h3 {
+      font-size: 0.9rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .pill-card p {
+      font-size: 0.86rem;
+      color: #d1d5db;
+      line-height: 1.5;
+    }
+
+    .pill-tagline {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #9ca3af;
+      margin-bottom: 0.2rem;
+    }
+
+    /* ====== TIMELINE / FOCUS ====== */
+    .focus-grid {
+      display: grid;
+      gap: 1.5rem;
+      margin-top: 0.7rem;
+    }
+
+    @media (min-width: 900px) {
+      .focus-grid {
+        grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.2fr);
+      }
+    }
+
+    .card {
+      border-radius: 1.1rem;
+      padding: 1rem 1.1rem;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(148,163,184,0.55);
+      font-size: 0.9rem;
+    }
+
+    .card h3 {
+      font-size: 0.98rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .card p {
+      color: #d1d5db;
+      line-height: 1.6;
+    }
+
+    .list {
+      margin-top: 0.5rem;
+      padding-left: 1.1rem;
+    }
+
+    .list li {
+      margin-bottom: 0.25rem;
+    }
+
+    /* ====== CONTACTS ====== */
+    .contacts-grid {
+      display: grid;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .contacts-grid {
+        grid-template-columns: 1.4fr 1.6fr;
+      }
+    }
+
+    .contact-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      padding: 0.75rem 0.9rem;
+      border-radius: 0.9rem;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(148,163,184,0.5);
+      font-size: 0.88rem;
+    }
+
+    .contact-label {
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #9ca3af;
+    }
+
+    .contact-value a {
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 0.18em;
+    }
+
+    footer {
+      border-top: 1px solid rgba(148,163,184,0.3);
+      padding: 1.3rem 1.25rem 1.6rem;
+      font-size: 0.8rem;
+      color: #9ca3af;
+      text-align: center;
+      background: rgba(3,7,18, 0.98);
+    }
+
+    .footer-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      opacity: 0.9;
+    }
+
+    /* Small "scroll" helper on mobile */
+    .scroll-hint {
+      margin-top: 1.1rem;
+      font-size: 0.8rem;
+      color: #9ca3af;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+  <!-- ====== HEADER ====== -->
+  <header>
+    <nav class="nav">
+      <div class="nav-left">
+        <div class="nav-logo-dot"></div>
+        <span>Alisher AI</span>
+      </div>
+      <div class="nav-links">
+        <a href="#about">Обо мне</a>
+        <a href="#domains">Направления</a>
+        <a href="#focus">Сейчас в фокусе</a>
+        <a href="#contacts">Контакты</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ====== HERO ====== -->
+    <section class="section" id="top">
+      <div class="hero">
+        <div class="hero-left">
+          <div class="hero-label">
+            <span class="badge-dot"></span>
+            В движении к своей версии Ironman
+          </div>
+          <h1 class="hero-title">
+            Привет, я <span class="hero-gradient">Alisher</span>.
+          </h1>
+          <p class="hero-subtitle">
+            Стоматолог, который знает, как менять конфигурацию лица через прикус. 
+            Создатель концепции <strong>Alisher AI</strong> — эмоционального ассистента для реальных изменений в жизни. 
+            Марафонец, исследователь биохакинга и трансформации личности.
+          </p>
+
+          <div class="hero-tags">
+            <span class="tag">Стоматология &nbsp;·&nbsp; окклюзия</span>
+            <span class="tag">ИИ&nbsp;/&nbsp;эмоциональный интеллект</span>
+            <span class="tag">Биохакинг & тело</span>
+            <span class="tag">Бег & марафоны</span>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#focus" class="btn btn-primary">
+              Смотреть, над чем работаю сейчас →
+            </a>
+            <a href="#contacts" class="btn btn-ghost">
+              Связаться со мной
+            </a>
+          </div>
+
+          <div class="scroll-hint">
+            ↓ Пролистай ниже, если хочешь понять, из чего я строю свою империю
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="avatar-card">
+            <div class="avatar-circle">
+              <!-- Инициал или эмодзи-аватар -->
+              🧠
+            </div>
+            <div class="avatar-name">Alisher</div>
+            <div class="avatar-role">стоматолог · ИИ-психология · марафонец</div>
+            <div class="avatar-pill">Живу на стыке тела, психики и технологий</div>
+
+            <div class="avatar-metrics">
+              <div class="metric">
+                <strong>10+ лет</strong>
+                <span>работы с подсознанием (CBT / Super-Ego)</span>
+              </div>
+              <div class="metric">
+                <strong>Марафон</strong>
+                <span>переход к статуску Ironman — в процессе</span>
+              </div>
+              <div class="metric">
+                <strong>Alisher AI</strong>
+                <span>личный ИИ-ассистент для глубинных изменений</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== ABOUT ====== -->
+    <section class="section" id="about">
+      <div class="section-header">
+        <div class="section-kicker">Обо мне</div>
+        <h2 class="section-title">Кем я являюсь на самом деле</h2>
+        <p class="section-subtitle">
+          Я не про «мотивацию». Я про систему, через которую человек меняет конфигурацию себя:
+          тело, мышление, эмоциональные паттерны и денежный поток.
+        </p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            По базовому образованию и практике я — стоматолог, который работает с прикусом и конфигурацией лица. 
+            Мне интересен не только зуб как объект, а весь человек: как он дышит, спит, двигается, реагирует на стресс, 
+            как его тело и психика договариваются друг с другом.
+          </p>
+          <p>
+            Параллельно уже много лет я исследую работу с подсознанием, когнитивно-поведенческие паттерны, 
+            биохакинг и высокую выносливость. Отсюда — марафоны, залы, эксперименты с режимами, 
+            а также желание собрать это в <strong>одну систему изменений</strong>, а не в набор разрозненных техник.
+          </p>
+          <p>
+            Сейчас мой вектор — собрать свой опыт стоматологии, психологии, спорта и ИИ в продукт, 
+            который реально меняет людей, а не просто продаёт красивые слова. 
+          </p>
+        </div>
+
+        <div class="about-aspects">
+          <div class="aspect">
+            <div class="aspect-title">Стоматология & лицо</div>
+            <p>
+              Работаю с прикусом, суставами, мышцами. Интересует, как смена конфигурации челюсти 
+              влияет на осанку, дыхание, ощущения в теле и даже на то, как человек проявляется в мире.
+            </p>
+          </div>
+          <div class="aspect">
+            <div class="aspect-title">Подсознание & паттерны</div>
+            <p>
+              Более 10 лет — практика работы с подсознанием, ограничивающими убеждениями и 
+              навязчивыми сценариями. По факту это «перепрошивка», но без магии: через честность, 
+              осознанность и регулярную тренировку реакций.
+            </p>
+          </div>
+          <div class="aspect">
+            <div class="aspect-title">Спорт & Ironman-мышление</div>
+            <p>
+              Марафоны, зал, подготовка к статусу Ironman. Мне важен режим, дисциплина и ощущение,
+              что тело — это не тормоз, а двигатель для больших проектов.
+            </p>
+          </div>
+          <div class="aspect">
+            <div class="aspect-title">ИИ & продукт</div>
+            <p>
+              Строю свой ИИ-ассистент <strong>Alisher AI</strong>, который помогает человеку 
+              понимать эмоции, желания, блоки и переводить это в конкретные действия и маленькие, 
+              но системные шаги.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== DOMAINS ====== -->
+    <section class="section" id="domains">
+      <div class="section-header">
+        <div class="section-kicker">Направления</div>
+        <h2 class="section-title">Где пересекаются мои миры</h2>
+        <p class="section-subtitle">
+          Моё поле — стык тела, психики, денег и технологий. 
+          Вот как я смотрю на свои основные направления.
+        </p>
+      </div>
+
+      <div class="pill-grid">
+        <article class="pill-card">
+          <div class="pill-tagline">1 · Стоматология будущего</div>
+          <h3>Функциональная стоматология и конфигурация лица</h3>
+          <p>
+            Работа с прикусом не как с «ремонтом зуба», а как с архитектурой лица и тела. 
+            Цифровой протокол, внимание к деталям и перфекционизм, который я учусь держать 
+            под контролем, а не позволять ему выжигать ресурсы.
+          </p>
+        </article>
+
+        <article class="pill-card">
+          <div class="pill-tagline">2 · Эмоции в цифре</div>
+          <h3>Alisher AI — эмоциональный ИИ-ассистент</h3>
+          <p>
+            Телеграм- и веб-интерфейс, где человек фиксирует эмоции, потребности, 
+            состояние тела и желания. ИИ помогает разложить всё по полочкам и 
+            подсвечивает, какой следующий честный шаг сделает жизнь немного реальнее и богаче.
+          </p>
+        </article>
+
+        <article class="pill-card">
+          <div class="pill-tagline">3 · Биохакинг без фанатизма</div>
+          <h3>Тело как инструмент сознания</h3>
+          <p>
+            Сон, питание, нагрузка, восстановление, работа с нервной системой. 
+            Не ради «галочки», а ради того, чтобы у человека появилась энергия 
+            на творчество, деньги и близость, а не только на выживание.
+          </p>
+        </article>
+
+        <article class="pill-card">
+          <div class="pill-tagline">4 · Деньги как следствие</div>
+          <h3>Переход от найма к собственной системе дохода</h3>
+          <p>
+            Исследую, как превратить знания и опыт в продукт, который даёт реальный результат 
+            и при этом создаёт устойчивый денежный поток. Цель — не просто больше зарабатывать, 
+            а построить империю, двигая людей в глубину, а не в иллюзии.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ====== FOCUS / NOW ====== -->
+    <section class="section" id="focus">
+      <div class="section-header">
+        <div class="section-kicker">Сейчас в фокусе</div>
+        <h2 class="section-title">На чём я делаю ставку в ближайшее время</h2>
+        <p class="section-subtitle">
+          Я в точке, где комфорт уже не мотивирует, а дефицит не работает. 
+          Поэтому фокус — на проектах, которые реально цепляют.
+        </p>
+      </div>
+
+      <div class="focus-grid">
+        <div class="card">
+          <h3>1 · Разработка и запуск Alisher AI</h3>
+          <p>
+            Строю свою систему на базе GPT и no-code/low-code платформ (вроде n8n), 
+            чтобы человек мог:
+          </p>
+          <ul class="list">
+            <li>фиксировать эмоции и состояния «здесь и сейчас»;</li>
+            <li>видеть свои повторяющиеся сценарии и внутренние конфликты;</li>
+            <li>получать предложения по конкретным действиям, а не общим советам;</li>
+            <li>отслеживать прогресс — как он меняется изо дня в день.</li>
+          </ul>
+          <p style="margin-top:0.6rem;">
+            Моя цель — чтобы это был не «ещё один трекер», а живой диалог с собой, 
+            где ИИ — не гуру, а честное зеркало и стратег.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>2 · Тело, режим, Ironman-архетип</h3>
+          <p>
+            Параллельно настраиваю режим так, чтобы тянуть и спорт, и деньги, и проекты:
+          </p>
+          <ul class="list">
+            <li>подготовка к новым марафонам и статусу Ironman;</li>
+            <li>баланс между залом, бегом, восстановлением и психикой;</li>
+            <li>умение не «гореть» в перфекционизме, а использовать его как усилитель.</li>
+          </ul>
+          <p style="margin-top:0.6rem;">
+            Для меня спорт — это не хобби, а способ собрать характер и нервную систему 
+            в одну линию.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== CONTACTS ====== -->
+    <section class="section" id="contacts">
+      <div class="section-header">
+        <div class="section-kicker">Контакты</div>
+        <h2 class="section-title">Если ты хочешь сконтачиться</h2>
+        <p class="section-subtitle">
+          Здесь можно будет связаться со мной по вопросам стоматологии, ИИ-психологии, 
+          совместных проектов, подкастов и любых адекватных коллабораций.
+        </p>
+      </div>
+
+      <div class="contacts-grid">
+        <div class="contact-item">
+          <div class="contact-label">Email</div>
+          <div class="contact-value">
+            <!-- Замени на свой реальный email -->
+            <a href="mailto:youremail@example.com">youremail@example.com</a>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-label">Telegram</div>
+          <div class="contact-value">
+            <!-- Замени на свой настоящий @handle -->
+            <a href="https://t.me/yourhandle" target="_blank" rel="noopener noreferrer">@yourhandle</a>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-label">YouTube / Подкасты</div>
+          <div class="contact-value">
+            <span>Планирую регулярно выкладывать диалоги, подкасты и разборы состояний. Ссылка будет здесь.</span>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-label">Сейчас открыто к</div>
+          <div class="contact-value">
+            <ul class="list" style="margin:0.3rem 0 0;">
+              <li>совместным проектам в сфере ИИ-психологии и биохакинга;</li>
+              <li>записи подкастов / интервью;</li>
+              <li>обсуждению запуска продуктов на пересечении тела, психики и технологий.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====== FOOTER ====== -->
+  <footer>
+    <div class="footer-inner">
+      © <span id="year"></span> Alisher.  
+      Живу, бегу марафоны и строю ИИ-ассистента, чтобы люди перестали врать себе и начали жить так, как им реально хочется.
+    </div>
+  </footer>
+</div>
+
+<script>
+  // Подставляем текущий год в футер
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
